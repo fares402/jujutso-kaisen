@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jujutsu Kaisen Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Menu / Island Selection -->
+        <div id="main-menu" class="overlay">
+            <div id="menu-header">
+                <h1>جوجوتسو كايسن: حرب اللعنات</h1>
+            </div>
+            <div id="island-selector-container">
+                <div id="island-track">
+                    <!-- Islands will be injected here -->
+                </div>
+            </div>
+            <div class="main-menu-actions" style="margin-top: 20px;">
+                <button id="open-shop-btn" class="status-box pink-btn">
+                    <span class="icon">🛒</span>
+                    المتجر
+                </button>
+            </div>
+        </div>
+
+        <header id="top-bar">
+            <button id="back-to-menu-btn" class="status-box interactive">
+                <span class="icon">🏠</span>
+                القائمة
+            </button>
+            <div class="status-box">
+                <span class="icon">❤️</span>
+                الصحة: <span id="health-val">100</span>
+            </div>
+            <div class="status-box" id="current-technique-box">
+                <span class="icon">⚔️</span>
+                الشخصية: <span id="weapon-val">يوجي</span>
+            </div>
+            <div class="status-box">
+                <span class="icon">💰</span>
+                الأموال: <span id="energy-count">0</span>
+            </div>
+            <button id="ingame-shop-btn" class="status-box pink-btn">
+                <span class="icon">🛒</span>
+                المتجر
+            </button>
+            <button id="code-btn" class="status-box" style="background-color: #f59e0b; cursor: pointer;">
+                <span class="icon">🎁</span>
+                كود
+            </button>
+            <button id="reset-btn" class="status-box" style="background-color: #ef4444; cursor: pointer;">
+                <span class="icon">⚠️</span>
+                ضبط المصنع
+            </button>
+            <button id="social-btn" class="status-box" style="background-color: #8b5cf6; cursor: pointer;">
+                <span class="icon">👥</span>
+                الأصدقاء
+            </button>
+        </header>
+
+        <main>
+            <div id="arena-container">
+                <div id="arena-stage" class="island-bg-default">
+                    <div id="combat-zone">
+                        <div id="player-area">
+                            <img id="player-img" src="https://img.icons8.com/color/200/knight.png" alt="Player">
+                            <div class="hp-bar-mini">
+                                <div id="player-hp-fill"></div>
+                            </div>
+                        </div>
+
+                        <div id="enemy-area">
+                            <img id="enemy-img" src="https://img.icons8.com/color/200/pirate.png" alt="Enemy">
+                            <div class="hp-bar-mini">
+                                <div id="enemy-hp-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Social Modal -->
+        <div id="social-modal" class="modal hidden">
+            <div class="modal-content" style="max-width: 500px; text-align: center;">
+                <div class="modal-header">
+                    <h2>بحث عن لاعبين / تحويل أموال</h2>
+                    <button id="close-social-btn"
+                        style="background:none; border:none; color:white; font-size:2rem; cursor:pointer;">&times;</button>
+                </div>
+
+                <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+                    <input type="text" id="social-search-input" placeholder="اسم اللاعب..."
+                        style="flex: 1; padding: 10px; border-radius: 8px; border: none;">
+                    <button id="social-search-btn" class="status-box pink-btn" style="padding: 10px 20px;">بحث</button>
+                </div>
+
+                <div id="social-result-area" class="hidden"
+                    style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 2px solid #555;">
+                    <img id="social-result-img" src=""
+                        style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid white; object-fit: cover;">
+                    <h3 id="social-result-name" style="margin: 10px 0;">اسم اللاعب</h3>
+
+                    <div style="margin-top: 20px; border-top: 1px solid #555; padding-top: 20px;">
+                        <input type="number" id="transfer-amount" placeholder="المبلغ"
+                            style="width: 100px; padding: 10px; border-radius: 8px; border: none; text-align: center;">
+                        <button id="transfer-btn" class="status-box"
+                            style="background-color: #22c55e; margin-top: 10px; width: 100%; justify-content: center;">
+                            💸 إرسال أموال
+                        </button>
+                    </div>
+                </div>
+                <div id="social-msg" style="margin-top: 20px; color: #ef4444; font-weight: bold;"></div>
+            </div>
+        </div>
+
+        <!-- Shop Modal -->
+        <div id="shop-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>متجر الشخصيات</h2>
+                    <button id="close-shop-btn">&times;</button>
+                </div>
+                <div class="shop-items">
+                    <!-- Shop items will be injected by JS -->
+                </div>
+            </div>
+        </div>
+        <!-- Registration Modal -->
+        <div id="registration-modal" class="overlay hidden" style="z-index: 4000;">
+            <div class="modal-content" style="text-align: center; max-width: 500px;">
+                <h2>إنشاء حساب جديد</h2>
+                <div style="margin: 20px 0;">
+                    <label for="reg-username" style="display: block; margin-bottom: 10px; font-weight: bold;">اسم اللاعب
+                        (لا يمكن تغييره لاحقاً)</label>
+                    <input type="text" id="reg-username" placeholder="اكتب اسمك المميز..."
+                        style="width: 100%; padding: 15px; border-radius: 10px; border: none; font-size: 1.2rem; text-align: center;">
+                </div>
+                <div style="margin: 20px 0;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: bold;">صورة الحساب</label>
+                    <input type="file" id="reg-image-upload" accept="image/*" style="display: none;">
+                    <button id="upload-btn" class="status-box"
+                        style="width: 100%; justify-content: center; background-color: #3b82f6;">
+                        <span class="icon">📁</span> اختر صورة
+                    </button>
+                    <div id="image-preview"
+                        style="margin-top: 15px; height: 100px; width: 100px; margin-left: auto; margin-right: auto; background-color: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px solid white;">
+                        <span style="font-size: 2rem;">👤</span>
+                    </div>
+                </div>
+                <button id="create-account-btn" class="status-box pink-btn"
+                    style="width: 100%; justify-content: center; font-size: 1.5rem; margin-top: 20px;">
+                    🔥 إنشاء الحساب
+                </button>
+            </div>
+        </div>
+
+        <!-- Platform Selection Screen (First Thing Seen) -->
+        <div id="platform-select" class="overlay hidden" style="z-index: 3000;">
+            <div id="menu-header">
+                <h1>اختر جهازك / Choose Platform</h1>
+            </div>
+            <div style="display: flex; gap: 50px; margin-top: 50px;">
+                <button id="pc-btn" class="status-box pink-btn" style="font-size: 2rem; padding: 30px 50px;">
+                    💻 كمبيوتر (PC)
+                </button>
+                <button id="mobile-btn" class="status-box pink-btn" style="font-size: 2rem; padding: 30px 50px;">
+                    📱 جوال (Mobile)
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls" class="hidden">
+            <div id="joystick-base">
+                <div id="joystick-stick"></div>
+            </div>
+            <div id="mobile-skills">
+                <button class="skill-btn" data-key="z">Z</button>
+                <button class="skill-btn" data-key="x">X</button>
+                <button class="skill-btn" data-key="c">C</button>
+                <button class="skill-btn" data-key="v">V</button>
+                <button class="skill-btn" data-key="b">B</button>
+                <button class="skill-btn" data-key="n">N</button>
+                <button class="skill-btn" data-key="m">M</button>
+                <button class="skill-btn" data-key="attack" style="background-color: #ef4444;">⚔️</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
